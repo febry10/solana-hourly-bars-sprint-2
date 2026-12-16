@@ -248,6 +248,10 @@ def on_batch(state, batch):
             if state.seq < COOLDOWN_UNTIL.get(symbol, -1):
                 continue
             c = s.closes[-1]
+            if c <= 0:
+                # Defensive: a non-positive close cannot price a washout or
+                # trend entry (ratios vs hi24/c24 would be meaningless).
+                continue
             prev = s.close_at(1)
             if prev is None:
                 continue
